@@ -1,0 +1,146 @@
+/*
+===========================================
+4 Servo Robot + Ultrasonic Sensor
+Educational Robot Program
+===========================================
+*/
+
+#include <Servo.h>
+
+// ---------- Servo Objects ----------
+Servo leftHand;
+Servo rightHand;
+Servo leftLeg;
+Servo rightLeg;
+
+// ---------- Ultrasonic Pins ----------
+const int trigPin = A0;
+const int echoPin = A1;
+
+// ---------- Variables ----------
+long duration;
+int distance;
+
+// =====================================
+// SETUP
+// =====================================
+void setup() {
+
+  Serial.begin(9600);
+
+  pinMode(trigPin, OUTPUT);
+  pinMode(echoPin, INPUT);
+
+  leftHand.attach(13);
+  rightHand.attach(12);
+  leftLeg.attach(11);
+  rightLeg.attach(10);
+
+  robotStand();
+
+  Serial.println("Robot Ready...");
+}
+
+// =====================================
+// LOOP
+// =====================================
+void loop() {
+
+  distance = readDistance();
+
+  Serial.print("Distance : ");
+  Serial.print(distance);
+  Serial.println(" cm");
+
+  if (distance > 0 && distance <= 20) {
+
+    robotHello();
+
+  } else {
+
+    robotStand();
+
+  }
+
+  delay(100);
+
+}
+
+// =====================================
+// Distance Function
+// =====================================
+int readDistance() {
+
+  digitalWrite(trigPin, LOW);
+  delayMicroseconds(2);
+
+  digitalWrite(trigPin, HIGH);
+  delayMicroseconds(10);
+
+  digitalWrite(trigPin, LOW);
+
+  duration = pulseIn(echoPin, HIGH);
+
+  return duration * 0.034 / 2;
+
+}
+
+// =====================================
+// Standing Position
+// =====================================
+void robotStand() {
+
+  leftHand.write(90);
+  rightHand.write(90);
+  leftLeg.write(90);
+  rightLeg.write(90);
+
+}
+
+// =====================================
+// Robot Action
+// =====================================
+void robotHello() {
+
+  // Left Hand
+  leftHand.write(40);
+  delay(300);
+  leftHand.write(90);
+  delay(200);
+
+  // Right Hand
+  rightHand.write(140);
+  delay(300);
+  rightHand.write(90);
+  delay(200);
+
+  // Left Leg
+  leftLeg.write(60);
+  delay(300);
+  leftLeg.write(90);
+  delay(200);
+
+  // Right Leg
+  rightLeg.write(120);
+  delay(300);
+  rightLeg.write(90);
+  delay(200);
+
+  // Combination Movement
+  leftHand.write(40);
+  rightLeg.write(120);
+  delay(400);
+
+  leftHand.write(90);
+  rightLeg.write(90);
+  delay(200);
+
+  rightHand.write(140);
+  leftLeg.write(60);
+  delay(400);
+
+  rightHand.write(90);
+  leftLeg.write(90);
+  delay(200);
+
+}
